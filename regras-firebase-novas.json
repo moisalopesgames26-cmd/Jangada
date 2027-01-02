@@ -1,0 +1,26 @@
+{
+  "rules": {
+    "ranking": {
+      ".read": true,
+      ".indexOn": [
+        "peixes"
+      ],
+      "$id": {
+        ".write": true,
+        ".validate": "newData.hasChildren(['nome','peixes'])",
+        "nome": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 12"
+        },
+        "peixes": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000 && (!data.exists() || newData.val() >= data.val())"
+        },
+        "$outro": {
+          ".validate": false
+        },
+        "metros": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+        }
+      }
+    }
+  }
+}
